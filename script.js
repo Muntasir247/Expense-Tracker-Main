@@ -204,7 +204,7 @@ class ExpenseManager {
       return;
     }
     try {
-      await this.apiFetch("api.php?page=" + encodeURIComponent(this.currentPageId), {
+      const res = await this.apiFetch("api.php?page=" + encodeURIComponent(this.currentPageId), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -212,6 +212,10 @@ class ExpenseManager {
           settings: { isBDT: this.isBDT, exchangeRate: this.exchangeRate },
         }),
       });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        this.showToast(errData.error || "Failed to save data", "error");
+      }
     } catch (e) {
       console.error("Failed to save data", e);
       this.showToast("Failed to save data", "error");

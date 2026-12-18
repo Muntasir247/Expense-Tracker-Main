@@ -4,7 +4,7 @@
   <p><strong>Track Expenses Easily</strong> — Real-time cash flow monitoring, dual-currency BDT ⇄ USD parity, multi-workspace ledgers, and isolated user accounts.</p>
 
   <p>
-    <a href="https://expense-tracker-muntasir.xo.je/" target="_blank">
+    <a href="https://personal-expense-tracker.xo.je/" target="_blank">
       <img src="https://img.shields.io/badge/Live_Demo-Visit_Site-10b981?style=for-the-badge" alt="Live Demo" />
     </a>
     <img src="https://img.shields.io/badge/PHP-8.x-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP" />

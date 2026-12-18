@@ -90,4 +90,4 @@ for filename in files_to_deploy:
 
 ftp.quit()
 print(f"\nDeployment completed at {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}!")
-print("Live site: https://expense-tracker-muntasir.xo.je/")
+print("Live site: https://personal-expense-tracker.xo.je/")

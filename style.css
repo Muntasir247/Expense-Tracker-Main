@@ -1115,7 +1115,7 @@ body:not(.bdt) .usd-label {
 .modal {
   display: none;
   position: fixed;
-  z-index: 1000;
+  z-index: 1500;
   inset: 0;
   background: rgba(4, 6, 12, 0.78);
   backdrop-filter: blur(18px);
