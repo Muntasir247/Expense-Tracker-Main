@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Expense Tracker &bull; Financial Analytics & Asset Ledger</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="256x256" href="assets/brand-logo.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png?v=2" />
+    <meta property="og:image" content="assets/brand-logo.png" />
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome 6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css?v=20261218194848" />
+  </head>
+    <body>
+
+    <!-- Mobile / Tablet Compact Header -->
+    <header class="mobile-topbar">
+      <button type="button" class="btn-icon mobile-menu-btn" id="sidebarToggleBtn" aria-label="Open navigation menu" aria-expanded="false">
+        <i class="fas fa-bars"></i>
+      </button>
+      <div class="brand-wrapper">
+        <div class="brand-icon-wrapper">
+          <img src="assets/brand-logo.png" alt="Personal Expense Tracker Logo" class="brand-logo-img" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title-mobile">Expense Tracker</span>
+        </div>
+      </div>
+      <button type="button" id="mobileAddModalBtn" class="btn-primary btn-sm" title="Add a new expense">
+        <i class="fas fa-plus"></i>
+        <span>Add</span>
+      </button>
+    </header>
+
+    <!-- Sidebar Backdrop (Mobile/Tablet) -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- App Layout Shell: Sidebar + Main Content -->
+    <div class="app-shell">
+      <!-- Left Sidebar / Menubar (Collapsible Icon Rail + Expanded) -->
+      <aside class="app-sidebar" id="appSidebar" aria-label="Main Navigation">
+        <!-- Circular Edge Collapse Toggle (Desktop) -->
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Toggle sidebar" title="Collapse / Expand Sidebar">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="sidebar-top">
+          <div class="sidebar-header">
+            <div class="brand-wrapper">
+              <div class="brand-icon-wrapper">
+                <img src="assets/brand-logo.png" alt="Personal Expense Tracker Logo" class="brand-logo-img" />
+              </div>
+              <div class="brand-text">
+                <h1>Expense Tracker</h1>
+                <span class="brand-subtext" id="sidebarWorkspaceSub">Track Expenses Easily</span>
+              </div>
+            </div>
+            <button type="button" class="btn-icon sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close navigation menu">
+              <i class="fas fa-xmark"></i>
+            </button>
+          </div>
+
+          <!-- Search Box -->
+          <div class="sidebar-search-box" id="sidebarSearchBox">
+            <i class="fas fa-search sidebar-search-icon"></i>
+            <input type="text" id="sidebarSearchInput" placeholder="Search..." autocomplete="off" />
+          </div>
+
+          <!-- Clean Navigation Links -->
+          <nav class="sidebar-nav">
+            <button type="button" id="openAddModalBtn" class="sidebar-nav-item is-primary" title="Add Expense">
+              <i class="fas fa-plus sidebar-nav-icon"></i>
+              <span class="sidebar-nav-text">Add Expense</span>
+            </button>
+
+            <button type="button" id="navDashboardBtn" class="sidebar-nav-item" title="Dashboard">
+              <i class="fas fa-house sidebar-nav-icon"></i>
+              <span class="sidebar-nav-text">Dashboard</span>
+            </button>
+
+            <button type="button" id="navAnalyticsBtn" class="sidebar-nav-item" title="Analytics">
+              <i class="fas fa-chart-pie sidebar-nav-icon"></i>
+              <span class="sidebar-nav-text">Analytics</span>
+            </button>
+
+            <button type="button" id="openWorkspaceModalBtn" class="sidebar-nav-item" title="Workspaces &amp; Rate">
+              <i class="fas fa-folder-open sidebar-nav-icon"></i>
+              <span class="sidebar-nav-text">Workspaces</span>
+            </button>
+
+            <button type="button" id="openCategoryModalBtn" class="sidebar-nav-item" title="Categories">
+              <i class="fas fa-tags sidebar-nav-icon"></i>
+              <span class="sidebar-nav-text">Categories</span>
+            </button>
+
+            <button type="button" id="openDataModalBtn" class="sidebar-nav-item" title="Data &amp; Backup">
+              <i class="fas fa-wallet sidebar-nav-icon"></i>
+              <span class="sidebar-nav-text">Data &amp; Backup</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Sidebar Bottom Footer (Divider + Profile/Auth + Currency Toggle Pill) -->
+        <div class="sidebar-bottom">
+          <div class="sidebar-divider"></div>
+
+          <div class="profile-chip-wrap sidebar-profile-wrap" id="profileChipWrap">
+            <button type="button" class="sidebar-nav-item sidebar-profile-btn" id="profileChipBtn" aria-haspopup="true" aria-expanded="false" title="Profile &amp; Account">
+              <i class="fas fa-user-circle sidebar-nav-icon"></i>
+              <span class="sidebar-nav-text" id="profileDisplayName">Demo</span>
+              <span class="profile-status-indicator" id="profileStatusIndicator"></span>
+            </button>
+            <div class="profile-dropdown-menu sidebar-profile-menu" id="profileDropdownMenu">
+              <div class="profile-menu-header">
+                <span class="profile-menu-badge" id="profileBadgeText">Guest Mode</span>
+                <p class="profile-menu-email" id="profileEmailText">Demo Sandbox</p>
+              </div>
+              <div class="profile-menu-divider"></div>
+              <div class="profile-menu-actions">
+                <button type="button" class="profile-menu-item" id="openAuthModalBtn">
+                  <i class="fas fa-right-to-bracket"></i>
+                  <span id="authActionText">Switch / Sign In</span>
+                </button>
+                <button type="button" class="profile-menu-item item-logout" id="logoutBtn" style="display: none;">
+                  <i class="fas fa-arrow-right-from-bracket"></i>
+                  <span>Sign Out (Back to Demo)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-mode-pill" title="Toggle BDT / USD Currency">
+            <div class="sidebar-mode-left">
+              <i class="fas fa-coins sidebar-nav-icon"></i>
+              <span class="sidebar-nav-text">BDT Mode</span>
+            </div>
+            <div class="toggle-switch">
+              <input type="checkbox" id="currencyToggle" checked />
+              <span class="slider"></span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <div class="app-content-wrap">
+        <main class="dashboard-main">
+          <!-- Sync Prompt Banner (shown when not signed in) -->
+          <div class="auth-sync-banner" id="authSyncBanner" style="display: none;">
+            <div class="auth-sync-left">
+              <i class="fas fa-cloud-arrow-up"></i>
+              <div>
+                <strong>Guest Demo Mode</strong>
+                <span>Sign in or create a profile to sync and save your personal expense data.</span>
+              </div>
+            </div>
+            <button type="button" class="btn-primary btn-sm" id="bannerSignInBtn">
+              <i class="fas fa-right-to-bracket"></i>
+              <span>Sign In to Sync</span>
+            </button>
+          </div>
+      <!-- Monumental Hero & Scale Contrast Architecture -->
+      <section class="hero-monument-section" id="heroMonument">
+        <div class="hero-monument-content">
+          <!-- Editorial Lead Headline -->
+          <div class="hero-header-row">
+            <div class="hero-title-wrap">
+              <h2 class="hero-editorial-title">
+                Personal Expense <span class="gradient-text">Tracker</span>
+              </h2>
+              <p class="hero-editorial-subtitle">
+                Real-time cash flow monitoring with dual-currency parity, net margin analytics, and multi-page asset ledger.
+              </p>
+            </div>
+          </div>
+
+          <!-- THE MONUMENTAL CENTERPIECE: NET BALANCE -->
+          <div class="monument-balance-container" id="profitKpiCard">
+            <div class="monument-label-row">
+              <span class="monument-overline">NET LIQUID MARGIN &bull; CAPITAL BALANCE</span>
+              <div class="monument-badge" id="profitBadge">
+                <i class="fas fa-arrow-trend-up"></i>
+                <span id="profitMarginText">+18.1% NET SURPLUS</span>
+              </div>
+            </div>
+
+            <!-- MASSIVE 100px+ HERO DISPLAY NUMBER -->
+            <div class="monument-number-wrap">
+              <div class="monument-value" id="totalProfit">$0.00</div>
+            </div>
+
+            <p class="monument-caption" id="profitStatusText">
+              <i class="fas fa-coins text-emerald"></i> Real-time cumulative balance across active transactions
+            </p>
+          </div>
+
+          <!-- SATELLITE METRIC CARDS (High-End Glass Satellites) -->
+          <div class="satellite-metrics-grid">
+            
+            <!-- Total Outflow / Spent -->
+            <div class="satellite-card outflow-card" data-tilt data-tilt-max="6" data-tilt-glare data-tilt-max-glare="0.12">
+              <div class="satellite-header">
+                <span class="satellite-label">TOTAL OUTFLOW</span>
+                <div class="satellite-badge badge-outflow">
+                  <i class="fas fa-arrow-trend-down"></i>
+                </div>
+              </div>
+              <div class="satellite-value" id="totalExpenses">$0.00</div>
+              <div class="satellite-footer">
+                <span class="satellite-subtext"><i class="fas fa-credit-card"></i> Cumulative Spent</span>
+              </div>
+            </div>
+
+            <!-- Total Inflow / Revenue -->
+            <div class="satellite-card inflow-card" data-tilt data-tilt-max="6" data-tilt-glare data-tilt-max-glare="0.12">
+              <div class="satellite-header">
+                <span class="satellite-label">TOTAL REVENUE</span>
+                <div class="satellite-badge badge-inflow">
+                  <i class="fas fa-arrow-trend-up"></i>
+                </div>
+              </div>
+              <div class="satellite-value" id="totalReturns">$0.00</div>
+              <div class="satellite-footer">
+                <span class="satellite-subtext"><i class="fas fa-hand-holding-dollar"></i> Gross Inflow</span>
+              </div>
+            </div>
+
+            <!-- Capital Efficiency / Margin -->
+            <div class="satellite-card margin-card" data-tilt data-tilt-max="6" data-tilt-glare data-tilt-max-glare="0.12">
+              <div class="satellite-header">
+                <span class="satellite-label">CAPITAL EFFICIENCY</span>
+                <div class="satellite-badge badge-margin">
+                  <i class="fas fa-chart-pie"></i>
+                </div>
+              </div>
+              <div class="satellite-value" id="roiMargin">+0.0%</div>
+              <div class="satellite-footer">
+                <span class="satellite-subtext" id="totalCount"><i class="fas fa-list-check"></i> 0 items recorded</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+            <!-- Financial Performance Analytics Section -->
+      <section class="analytics-chart-section">
+        <div class="analytics-chart-card">
+          <div class="chart-header">
+            <div class="chart-header-left">
+              <div class="chart-icon-badge">
+                <i class="fas fa-chart-area"></i>
+              </div>
+              <div class="chart-title-block">
+                <h3 class="chart-title">Financial Trajectory &amp; Cash Flow Splines</h3>
+                <p class="chart-subtitle">Smooth dynamic multi-curve cash velocity &amp; capital projections</p>
+              </div>
+            </div>
+            <div class="chart-header-right">
+              <div class="chart-pill-selector" id="chartPillSelector">
+                <button type="button" class="chart-filter-pill active" data-mode="all" title="View all trajectories">
+                  <span class="pill-dot all-dot"></span> All Waves
+                </button>
+                <button type="button" class="chart-filter-pill" data-mode="revenue" title="Revenue trajectory">
+                  <span class="pill-dot emerald-dot"></span> Revenue
+                </button>
+                <button type="button" class="chart-filter-pill" data-mode="expense" title="Expenditure trajectory">
+                  <span class="pill-dot cyan-dot"></span> Outflow
+                </button>
+                <button type="button" class="chart-filter-pill" data-mode="profit" title="Net margin curve">
+                  <span class="pill-dot violet-dot"></span> Net Balance
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="chart-canvas-container" id="chartCanvasContainer">
+            <canvas id="performanceChart"></canvas>
+            <div id="noChartData" class="chart-empty-state" style="display: none;">
+              <div class="chart-empty-icon"><i class="fas fa-chart-line"></i></div>
+              <h4>No Financial Data to Visualize</h4>
+              <p>Add at least one transaction to chart your cash flow trajectory.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search, Filter & Sort Glass Bar -->
+      <section class="filter-glass-section">
+        <div class="filter-bar">
+          <!-- Search Input -->
+          <div class="search-box">
+            <i class="fas fa-search search-icon"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search by title or item..."
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- Category Filter -->
+          <div class="category-filter-box">
+            <i class="fas fa-tags cat-icon"></i>
+            <select id="categoryFilter" title="Filter by category">
+              <option value="all">All Categories</option>
+              <option value="General">General</option>
+              <option value="Food &amp; Dining">Food &amp; Dining</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills &amp; Utilities">Bills &amp; Utilities</option>
+              <option value="Transport">Transport</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Health">Health</option>
+              <option value="Business">Business</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+
+          <!-- Date Filters -->
+          <div class="date-filter-group">
+            <div class="date-input-wrap">
+              <span class="date-label">From</span>
+              <input type="date" id="dateFrom" />
+            </div>
+            <span class="date-divider">&bull;</span>
+            <div class="date-input-wrap">
+              <span class="date-label">To</span>
+              <input type="date" id="dateTo" />
+            </div>
+          </div>
+
+          <!-- Sort Select -->
+          <div class="sort-box">
+            <i class="fas fa-arrow-down-short-wide sort-icon"></i>
+            <select id="sortSelect">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="date-asc">Date (Ascending)</option>
+              <option value="date-desc">Date (Descending)</option>
+              <option value="highest-profit">Highest Profit</option>
+              <option value="highest-expense">Highest Expense</option>
+            </select>
+          </div>
+
+          <!-- View Switcher (Cards vs Pro Table) -->
+          <div class="view-switcher-group">
+            <button id="viewGridBtn" class="btn-view-toggle active" title="Grid Cards View">
+              <i class="fas fa-grip"></i>
+              <span class="view-label">Cards</span>
+            </button>
+            <button id="viewTableBtn" class="btn-view-toggle" title="Pro Table View">
+              <i class="fas fa-table-list"></i>
+              <span class="view-label">Table</span>
+            </button>
+          </div>
+
+          <button type="button" id="resetFiltersBtn" class="btn-glass btn-sm" title="Reset Search &amp; Filters">
+            <i class="fas fa-rotate-left"></i>
+            <span>Reset</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Expenses Grid Section -->
+      <section class="expenses-section">
+        <div class="section-header">
+          <h2><i class="fas fa-receipt"></i> Recorded Expenses</h2>
+        </div>
+        <div id="expensesContainer" class="expenses-grid">
+          <!-- Expense cards will be dynamically added here -->
+        </div>
+        <div id="noExpenses" class="no-expenses">
+          <div class="empty-illustration">
+            <i class="fas fa-folder-open"></i>
+          </div>
+          <h3>No records found</h3>
+          <p>No transactions found for this page. Click <strong>+ Add Expense</strong> above to add your first transaction!</p>
+          <button id="emptyAddBtn" class="btn-primary btn-sm">
+            <i class="fas fa-plus"></i> Add Expense
+          </button>
+        </div>
+      </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Workspaces & Exchange Rate Modal -->
+    <div id="workspaceModal" class="modal">
+      <div class="modal-content glass-modal category-modal-card">
+        <div class="modal-header">
+          <h2><i class="fas fa-folder-open"></i> Workspaces &amp; Parity</h2>
+          <span class="close" id="closeWorkspaceModal">&times;</span>
+        </div>
+        <div class="modal-section-stack">
+          <div class="form-group">
+            <label>Active Workspace Page</label>
+            <div class="page-control-chip sidebar-page-control">
+              <div class="page-select-box" id="pageSelectBox">
+                <div class="custom-dropdown" id="pageCustomDropdown">
+                  <button type="button" class="custom-dropdown-trigger" id="pageDropdownTrigger" aria-haspopup="listbox" aria-expanded="false" title="Switch Workspace">
+                    <i class="fas fa-folder page-icon"></i>
+                    <span class="custom-dropdown-label" id="pageDropdownLabel">Default</span>
+                    <i class="fas fa-chevron-down custom-dropdown-chevron"></i>
+                  </button>
+                  <div class="custom-dropdown-menu" id="pageDropdownMenu" role="listbox"></div>
+                </div>
+                <select id="pageSelect" class="page-select visually-hidden" aria-hidden="true"></select>
+              </div>
+              <div class="page-actions">
+                <button id="newPageBtn" class="btn-icon" title="Create new page">
+                  <i class="fas fa-plus"></i>
+                </button>
+                <button id="renamePageBtn" class="btn-icon" title="Rename current page">
+                  <i class="fas fa-pen"></i>
+                </button>
+                <button id="deletePageBtn" class="btn-icon btn-danger" title="Delete current page">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="exchangeRate">Exchange Rate (1 USD in BDT)</label>
+            <div class="exchange-rate-pill modal-rate-pill">
+              <span class="rate-label">1$ =</span>
+              <input
+                type="number"
+                id="exchangeRate"
+                step="0.01"
+                min="0"
+                value="130"
+                placeholder="130"
+              />
+              <span class="rate-unit">BDT</span>
+              <button id="fetchRateBtn" class="btn-fetch-rate" title="Fetch live market exchange rate">
+                <i class="fas fa-bolt"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="modal-buttons">
+          <button type="button" class="btn-secondary" id="doneWorkspaceBtn">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data & Backup Modal -->
+    <div id="dataModal" class="modal">
+      <div class="modal-content glass-modal category-modal-card">
+        <div class="modal-header">
+          <h2><i class="fas fa-database"></i> Data &amp; Backup</h2>
+          <span class="close" id="closeDataModal">&times;</span>
+        </div>
+        <div class="data-modal-actions">
+          <button id="exportBtn" class="btn-glass data-modal-btn" title="Export Data as JSON">
+            <i class="fas fa-download"></i>
+            <span>Export Page as JSON</span>
+          </button>
+          <label for="importBtn" class="btn-glass data-modal-btn" title="Import Data from JSON">
+            <i class="fas fa-upload"></i>
+            <span>Import JSON into Page</span>
+          </label>
+          <input type="file" id="importBtn" accept=".json" style="display: none" />
+          <button id="clearBtn" class="btn-glass btn-danger-hover data-modal-btn" title="Clear All Page Data">
+            <i class="fas fa-trash-alt"></i>
+            <span>Clear Current Page Data</span>
+          </button>
+        </div>
+        <div class="modal-buttons">
+          <button type="button" class="btn-secondary" id="doneDataBtn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manage Categories Modal -->
+    <div id="categoryModal" class="modal">
+      <div class="modal-content glass-modal category-modal-card">
+        <div class="modal-header">
+          <h2><i class="fas fa-tags"></i> Manage Categories</h2>
+          <span class="close" id="closeCategoryModal">&times;</span>
+        </div>
+        <form id="categoryForm" class="category-add-form">
+          <div class="category-input-row">
+            <input
+              type="text"
+              id="newCategoryInput"
+              placeholder="New category name..."
+              maxlength="40"
+              required
+            />
+            <button type="submit" class="btn-primary btn-sm">
+              <i class="fas fa-plus"></i> Add
+            </button>
+          </div>
+        </form>
+        <div class="category-list" id="categoryList">
+          <!-- Categories populated dynamically -->
+        </div>
+        <div class="modal-buttons">
+          <button type="button" class="btn-secondary" id="doneCategoryBtn">Done</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div id="addExpenseModal" class="modal">
+      <div class="modal-content glass-modal">
+        <div class="modal-header">
+          <h2><i class="fas fa-plus-circle"></i> Add New Expense</h2>
+          <span class="close" id="closeAddModal">&times;</span>
+        </div>
+        <form id="expenseForm">
+          <div class="form-group">
+            <label for="title">Expense Title</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              placeholder="e.g. Mechanical Keycaps, Logistics, IEM"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option value="General">General</option>
+              <option value="Food &amp; Dining">Food &amp; Dining</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills &amp; Utilities">Bills &amp; Utilities</option>
+              <option value="Transport">Transport</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Health">Health</option>
+              <option value="Business">Business</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date" name="date" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expense"
+                >Amount Spent (<span class="currency-symbol">$</span>)</label
+              >
+              <input
+                type="number"
+                id="expense"
+                name="expense"
+                step="0.01"
+                min="0"
+                placeholder="0.00"
+              />
+            </div>
+            <div class="form-group">
+              <label for="return"
+                >Return on Expense (<span class="currency-symbol">$</span>)</label
+              >
+              <input
+                type="number"
+                id="return"
+                name="return"
+                step="0.01"
+                min="0"
+                placeholder="0.00"
+              />
+            </div>
+          </div>
+          <div class="modal-buttons">
+            <button type="button" class="btn-secondary" id="cancelAdd">
+              Cancel
+            </button>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-check"></i> Save Expense
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Edit Expense Modal -->
+    <div id="editModal" class="modal">
+      <div class="modal-content glass-modal">
+        <div class="modal-header">
+          <h2><i class="fas fa-pen-to-square"></i> Edit Expense</h2>
+          <span class="close" id="closeEditModal">&times;</span>
+        </div>
+        <form id="editForm">
+          <input type="hidden" id="editId" />
+          <div class="form-group">
+            <label for="editTitle">Expense Title</label>
+            <input type="text" id="editTitle" required />
+          </div>
+          <div class="form-group">
+            <label for="editCategory">Category</label>
+            <select id="editCategory" name="editCategory">
+              <option value="General">General</option>
+              <option value="Food &amp; Dining">Food &amp; Dining</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills &amp; Utilities">Bills &amp; Utilities</option>
+              <option value="Transport">Transport</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Health">Health</option>
+              <option value="Business">Business</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editDate">Date</label>
+            <input type="date" id="editDate" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editExpense"
+                >Amount Spent (<span class="currency-symbol">$</span>)</label
+              >
+              <input type="number" id="editExpense" step="0.01" min="0" />
+            </div>
+            <div class="form-group">
+              <label for="editReturn"
+                >Return on Expense (<span class="currency-symbol">$</span>)</label
+              >
+              <input type="number" id="editReturn" step="0.01" min="0" />
+            </div>
+          </div>
+          <div class="modal-buttons">
+            <button type="button" class="btn-secondary" id="cancelEdit">
+              Cancel
+            </button>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-check"></i> Save Changes
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Profile & Authentication Modal -->
+    <div class="modal" id="authModal" style="display: none;">
+      <div class="modal-content auth-modal-card">
+        <div class="modal-header">
+          <div class="auth-header-title">
+            <div class="auth-icon-badge"><i class="fas fa-shield-halved"></i></div>
+            <div>
+              <h3 id="authModalTitle">Sign In to Sync</h3>
+              <p class="auth-modal-subtitle">Sign in or create a profile to sync your personal expenses</p>
+            </div>
+          </div>
+          <button type="button" class="modal-close" id="closeAuthModalBtn">&times;</button>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tabSignIn">Sign In</button>
+          <button type="button" class="auth-tab" id="tabSignUp">Create Profile</button>
+        </div>
+
+        <form id="authForm" autocomplete="off">
+          <div class="form-group" id="nameGroup" style="display: none;">
+            <label for="authNameInput">Display Name (Optional)</label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-user input-inner-icon"></i>
+              <input type="text" id="authNameInput" placeholder="Muntasir" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="authEmailInput">Email / Username</label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-envelope input-inner-icon"></i>
+              <input type="text" id="authEmailInput" placeholder="Muntasir/Muntasir@gmail.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="authPasswordInput">Password</label>
+            <div class="input-icon-wrap">
+              <i class="fas fa-lock input-inner-icon"></i>
+              <input type="password" id="authPasswordInput" placeholder="Enter password" required />
+              <button type="button" class="btn-toggle-pwd" id="togglePwdBtn" title="Toggle password visibility">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="auth-hint-banner" id="authHintBanner">
+            <i class="fas fa-circle-info"></i>
+            <span>Visitors can create any dummy account without verification to test their own private sandbox.</span>
+          </div>
+
+          <div class="auth-error-msg" id="authErrorMsg" style="display: none;"></div>
+
+          <div class="modal-buttons auth-actions">
+            <button type="button" class="btn-secondary" id="cancelAuthBtn">Cancel</button>
+            <button type="submit" class="btn-primary" id="submitAuthBtn">
+              <span id="submitAuthBtnText">Sign In</span>
+              <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modern Prompt / Confirm Dialog Modal -->
+    <div id="dialogModal" class="modal dialog-modal">
+      <div class="modal-content glass-modal dialog-modal-card">
+        <div class="modal-header">
+          <h2 id="dialogTitle"><i class="fas fa-sparkles"></i> <span>Action</span></h2>
+          <span class="close" id="closeDialogModal">&times;</span>
+        </div>
+        <form id="dialogForm">
+          <p id="dialogMessage" class="dialog-message"></p>
+          <div class="form-group" id="dialogInputGroup" style="display: none;">
+            <input type="text" id="dialogInput" placeholder="" autocomplete="off" />
+          </div>
+          <div class="modal-buttons">
+            <button type="button" class="btn-secondary" id="cancelDialogBtn">Cancel</button>
+            <button type="submit" class="btn-primary" id="confirmDialogBtn">Confirm</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modern Prompt / Confirm Dialog Modal -->
+    <div id="dialogModal" class="modal dialog-modal">
+      <div class="modal-content glass-modal dialog-modal-card">
+        <div class="modal-header">
+          <h2 id="dialogTitle"><i class="fas fa-sparkles"></i> <span>Action</span></h2>
+          <span class="close" id="closeDialogModal">&times;</span>
+        </div>
+        <form id="dialogForm">
+          <p id="dialogMessage" class="dialog-message"></p>
+          <div class="form-group" id="dialogInputGroup" style="display: none;">
+            <input type="text" id="dialogInput" placeholder="" autocomplete="off" />
+          </div>
+          <div class="modal-buttons">
+            <button type="button" class="btn-secondary" id="cancelDialogBtn">Cancel</button>
+            <button type="submit" class="btn-primary" id="confirmDialogBtn">Confirm</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <!-- VanillaTilt for Physics-Based 3D Card Tilt & Glare -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+    <!-- Chart.js for High-Performance Financial Data Visuals -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js?v=20261218194848"></script>
+  </body>
+</html>

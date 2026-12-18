@@ -1,0 +1,13 @@
+# Sensitive credentials & user data
+FTP.txt
+login.txt
+data/
+backup/
+user_data_backup/
+
+# Backups & local scratch/config
+*.bak
+prompts.txt
+opencode.json
+.DS_Store
+Thumbs.db
